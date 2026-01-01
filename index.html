@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owez Wedding Party</title>
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-blue: #00ffff;
+            --neon-yellow: #f0f000;
+            --dark-bg: #050505;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark-bg);
+            font-family: 'Arial Black', Gadget, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- Disco Header --- */
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 120px;
+            background: #000;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .light-beam {
+            position: absolute;
+            top: -50%;
+            width: 80px;
+            height: 200%;
+            filter: blur(40px);
+            transform: rotate(25deg);
+            animation: moveLights 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes moveLights {
+            from { left: -15%; background: var(--neon-pink); opacity: 0.5; }
+            to { left: 115%; background: var(--neon-blue); opacity: 0.5; }
+        }
+
+        /* --- Main Arena --- */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+            z-index: 1;
+        }
+
+        .character-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .char {
+            position: absolute;
+            width: 260px;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 30px;
+            border: 3px solid rgba(255,255,255,0.1);
+            transition: all 0.5s;
+        }
+
+        #char-left {
+            left: -350px;
+            animation: slideFromLeft 2.8s forwards cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        #char-right {
+            right: -350px;
+            animation: slideFromRight 2.8s forwards cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        /* Meeting exactly in center */
+        @keyframes slideFromLeft { to { left: calc(50% - 262px); } }
+        @keyframes slideFromRight { to { right: calc(50% - 262px); } }
+
+        .glow-active {
+            filter: drop-shadow(0 0 30px var(--neon-pink)) brightness(1.2);
+            border-color: var(--neon-pink);
+            transform: scale(1.05);
+        }
+
+        /* --- Heart Particles --- */
+        .heart {
+            position: absolute;
+            font-size: 2.5rem;
+            user-select: none;
+            pointer-events: none;
+            z-index: 2;
+            animation: fly 4s linear forwards;
+        }
+
+        @keyframes fly {
+            0% { transform: translate(0, 0) scale(0); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--tr)); opacity: 0; }
+        }
+
+        /* --- Text Styling --- */
+        #welcome-text {
+            margin-top: 30px;
+            font-size: 2.2rem;
+            opacity: 0;
+            text-align: center;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px var(--neon-blue);
+            transition: opacity 1s;
+            z-index: 10;
+        }
+
+        #bottom-text-box {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .neon-line {
+            font-size: 1.6rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        #line-1 { color: var(--neon-yellow); text-shadow: 0 0 10px var(--neon-yellow); }
+        #line-2 { color: #fff; text-shadow: 0 0 20px var(--neon-pink); font-size: 2rem; }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .char { width: 160px; height: 240px; }
+            @keyframes slideFromLeft { to { left: calc(50% - 162px); } }
+            @keyframes slideFromRight { to { right: calc(50% - 162px); } }
+            #welcome-text { font-size: 1.2rem; }
+            .neon-line { font-size: 1rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="light-beam" style="animation-delay: 0s;"></div>
+        <div class="light-beam" style="animation-delay: 1.5s; width: 120px;"></div>
+    </header>
+
+    <section class="hero" id="hero-bg">
+        <div class="character-container">
+            <img id="char-left" class="char" src="https://i.ibb.co/zTVqvXcN/images-14.jpg" alt="Left">
+            <img id="char-right" class="char" src="https://i.ibb.co/1J873sWF/IMG-20260101-155132.jpg" alt="Right">
+        </div>
+        
+        <h1 id="welcome-text">Welcome to the Party</h1>
+
+        <div id="bottom-text-box">
+            <div id="line-1" class="neon-line">MIA KHALIFA NE OWEZ KI MARI</div>
+            <div id="line-2" class="neon-line">WELCOME TO OWEZ WEDDING</div>
+        </div>
+    </section>
+
+    <audio id="party-sound" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <audio id="kiss-sound" src="https://www.myinstants.com/media/sounds/kiss.mp3"></audio>
+
+    <script>
+        const charLeft = document.getElementById('char-left');
+        const charRight = document.getElementById('char-right');
+        const welcomeText = document.getElementById('welcome-text');
+        const line1 = document.getElementById('line-1');
+        const line2 = document.getElementById('line-2');
+        const music = document.getElementById('party-sound');
+        const kiss = document.getElementById('kiss-sound');
+        const heroBg = document.getElementById('hero-bg');
+
+        let animationsFinished = 0;
+
+        function createHearts() {
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = (i % 2 === 0) ? '❤️' : '💖';
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 200 + Math.random() * 500;
+                const tx = Math.cos(angle) * velocity + "px";
+                const ty = (Math.sin(angle) * velocity) - 150 + "px";
+                const tr = (Math.random() * 360) + "deg";
+                heart.style.setProperty('--tx', tx);
+                heart.style.setProperty('--ty', ty);
+                heart.style.setProperty('--tr', tr);
+                heart.style.left = "50%";
+                heart.style.top = "50%";
+                heroBg.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }
+        }
+
+        function triggerFinish() {
+            animationsFinished++;
+            if (animationsFinished === 2) {
+                // Glow effect
+                charLeft.classList.add('glow-active');
+                charRight.classList.add('glow-active');
+                
+                // Show texts
+                welcomeText.style.opacity = '1';
+                
+                line1.style.opacity = '1';
+                line1.style.transform = 'translateY(0)';
+                
+                setTimeout(() => {
+                    line2.style.opacity = '1';
+                    line2.style.transform = 'translateY(0)';
+                }, 500);
+                
+                // Burst hearts
+                createHearts();
+
+                // Sound logic
+                kiss.play().catch(() => {});
+                music.play().catch(() => {
+                    // Fallback for browsers
+                    document.body.addEventListener('click', () => {
+                        kiss.play();
+                        music.play();
+                    }, { once: true });
+                });
+            }
+        }
+
+        charLeft.addEventListener('animationend', triggerFinish);
+        charRight.addEventListener('animationend', triggerFinish);
+    </script>
+</body>
+</html>
